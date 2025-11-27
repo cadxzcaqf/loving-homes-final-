@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - Loving Homes</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="robots" content="noindex, nofollow" />
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Loving Homes</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="facilities.html">Facilities</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="Aboutus.html">About Us</a></li>
+        <li><a href="Contact.html" aria-current="page">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you! Send us a message below.</p>
+
+    <!-- WORKING EMAIL FORM -->
+    <!-- Replace YOUR_EMAIL_HERE with your real email: action="https://formsubmit.co/youremail@domain.com" -->
+    <form id="contactForm" action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST" novalidate>
+      <!-- disable captcha -->
+      <input type="hidden" name="_captcha" value="false">
+
+      <!-- stay on same page after sending (relative page ok) -->
+      <input type="hidden" name="_next" value="Contact.html">
+
+      <!-- send as a neat table in the email -->
+      <input type="hidden" name="_template" value="table">
+
+      <!-- optional: custom subject -->
+      <input type="hidden" name="_subject" value="New contact from Loving Homes website">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required minlength="2">
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <label for="phone">Phone (optional)</label>
+      <input type="tel" id="phone" name="phone" placeholder="+852 1234 5678" pattern="[0-9+\-\s()]{7,}">
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Type your message..." required minlength="10"></textarea>
+
+      <!-- honeypot to reduce spam (leave name as is) -->
+      <input type="text" name="_honey" style="display:none">
+
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div id="formStatus" aria-live="polite" style="margin-top:1rem;"></div>
+
+    <div class="contact-info" style="margin-top:2rem;">
+      <p><strong>Address:</strong> 12 Happy Tails Road, Kowloon, Hong Kong</p>
+      <p><strong>Phone:</strong> +852 1234 5678</p>
+      <p><strong>Email:</strong> info@lovinghomes.hk</p>
+      <p><strong>Opening Hours:</strong> Monday – Sunday, 8:00 AM – 8:00 PM</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Loving Homes. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // If the form action still contains the placeholder YOUR_EMAIL_HERE,
+    // intercept submission and use mailto: fallback (so form still works).
+    (function () {
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+
+      form.addEventListener('submit', function (e) {
+        const action = form.getAttribute('action') || '';
+        // If user hasn't set their real email in the action, use mailto fallback
+        if (action.includes('YOUR_EMAIL_HERE')) {
+          e.preventDefault();
+
+          const name = (document.getElementById('name').value || '').trim();
+          const email = (document.getElementById('email').value || '').trim();
+          const phone = (document.getElementById('phone').value || '').trim();
+          const message = (document.getElementById('message').value || '').trim();
+
+          if (!name || !email || message.length < 10) {
+            status.textContent = 'Please complete the required fields and ensure your message has at least 10 characters.';
+            status.style.color = 'crimson';
+            return;
+          }
+
+          const subject = `Contact from Loving Homes: ${name}`;
+          let body = `Name: ${name}\nEmail: ${email}\n`;
+          if (phone) body += `Phone: ${phone}\n`;
+          body += `\nMessage:\n${message}\n`;
+
+          // open user's email client with prefilled content
+          window.location.href = `mailto:info@lovinghomes.hk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          // give a quick UI acknowledgement
+          status.textContent = 'Opening your email application — please send the message from there.';
+          status.style.color = 'green';
+
+          return;
+        }
+
+        // If action is set to a real FormSubmit address, allow the browser to submit normally.
+        // Option: show a short message that the message is being sent (non-blocking).
+        status.textContent = 'Sending...';
+        status.style.color = '#333';
+        // Let the form submit naturally.
+      });
+    })();
+  </script>
+</body>
+</html>
